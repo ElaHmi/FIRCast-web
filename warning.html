@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The half-hour before overload · FIRCast</title>
+  <meta name="description" content="Follow a controller in sector S6 as a quiet afternoon gives way to a rush of aircraft.">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+  <!-- Fonts: Bricolage Grotesque for headlines and big numbers, Manrope for everything else -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Data sources: FIR, waypoints and ATS routes from the UAE eAIP (AIRAC AMDT 09/2026).
+       Land: Natural Earth (public domain). Sectors, altitude bands and flights are placeholders. -->
+
+  <!-- Styles: shared base first, then this page's own file -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/extensions.css">
+</head>
+
+<body><a class="skip" href="#main">Skip to content</a><nav class="nav" aria-label="Main"><ul class="fc-nav-list">
+      <li><a class="brand" href="index.html" aria-label="FIRCast home"><img class="brand-logo" src="assets/images/logo.png" width="39" height="32" alt=""><span class="brand-name">FIRCast</span></a></li>
+      <li><a class="nav-link" href="map.html">Map</a></li>
+      <li><a class="nav-link" href="traffic.html">Traffic</a></li>
+      <li><a class="nav-link" href="warning.html" aria-current="page">Early warning</a></li>
+    </ul></nav><canvas id="radar" aria-hidden="true"></canvas><main class="story-page warning-page" id="main">
+    <header class="warning-intro">
+      <h1>The half-hour before overload</h1>
+    </header>
+    <section class="tagline" id="section-4" aria-labelledby="tagline-title"
+             data-theme="corn" data-story="4.2 5" data-story-mode="sticky">
+      <!-- Same sticky trick as section 3: scroll progress lands the plane on the runway (tagline.js) -->
+      <div class="tagline-sticky">
+        <div class="tagline-panel glass glass-corn">
+          <h2 class="tag" id="tagline-title">
+            <span class="tag-line">See it coming.</span>
+            <span class="tag-line">Split it early.</span>
+            <span class="tag-line">Keep the sky calm.</span>
+          </h2>
+          <!-- runway lights and the landing plane are added by the script -->
+          <svg class="runway" id="runway" viewBox="0 0 640 170" aria-hidden="true"></svg>
+        </div>
+      </div>
+    </section>
+    <section class="problem" id="section-3" aria-labelledby="problem-title"
+             data-theme="blue" data-story="2 4.2" data-story-mode="sticky">
+      <!-- position: sticky keeps this panel on screen while the tall section scrolls past it, -->
+      <!-- so scrolling drives the three steps instead of moving the page (problem-timeline.js) -->
+      <div class="problem-sticky">
+        <div class="problem-panel glass glass-blue">
+        <h2 id="problem-title">Busy now is too late.</h2>
+        <p class="lead">Spotting overload as it happens leaves no time to add a controller. A forecast moves the warning earlier.</p>
+
+        <!-- Three short steps; the dots show which one is active -->
+        <div class="steps">
+          <div class="step-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+          <p class="step-text" id="step-text"><b>13:00</b> Sector S6 is calm. Traffic is light.</p>
+        </div>
+
+        <!-- Chart drawn on canvas: detection now vs. a forecast that warns earlier -->
+        <div class="chart-card">
+          <canvas id="timeline" role="img"
+            aria-label="Illustrative timeline for one sector from 13:00 to 15:00. Workload rises and becomes overloaded at 14:00. At 13:30 a forecast predicts this, giving 30 minutes to act."></canvas>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main><footer class="site-footer">
+    <div class="footer-body"><div><a class="footer-brand" href="index.html"><img src="assets/images/logo.png" width="39" height="32" alt="">FIRCast</a>
+      <p>An interactive guide to traffic and controller workload in UAE airspace.</p></div>
+      <nav aria-label="Footer resources"><a href="about.html">About</a><a href="terms.html">Terms and Conditions</a><a href="faqs.html">FAQs</a><a href="contact.html">Contact us</a></nav>
+    </div>
+  </footer>
+<script src="js/shared/nav.js"></script>
+<script src="js/map/radar-background.js"></script>
+
+<script src="js/home/problem-timeline.js"></script>
+<script src="js/home/tagline.js"></script>
+</body></html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact · FIRCast</title>
+  <meta name="description" content="About the FIRCast project, terms of use and frequently asked questions.">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+  <!-- Fonts: Bricolage Grotesque for headlines and big numbers, Manrope for everything else -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Data sources: FIR, waypoints and ATS routes from the UAE eAIP (AIRAC AMDT 09/2026).
+       Land: Natural Earth (public domain). Sectors, altitude bands and flights are placeholders. -->
+
+  <!-- Styles: shared base first, then this page's own file -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/extensions.css">
+</head>
+
+<body><a class="skip" href="#main">Skip to content</a><nav class="nav" aria-label="Main"><ul class="fc-nav-list">
+      <li><a class="brand" href="index.html" aria-label="FIRCast home"><img class="brand-logo" src="assets/images/logo.png" width="39" height="32" alt=""><span class="brand-name">FIRCast</span></a></li>
+      <li><a class="nav-link" href="map.html">Map</a></li>
+      <li><a class="nav-link" href="traffic.html">Traffic</a></li>
+      <li><a class="nav-link" href="warning.html">Early warning</a></li>
+    </ul></nav><canvas id="radar" aria-hidden="true"></canvas><main id="main" class="story-page guide-page">
+    <section id="about"><h1>About FIRCast</h1><p>FIRCast is a student project exploring how air traffic controllers could spot a busy sector before aircraft arrive. The interactive map shows how traffic moves, and the early-warning example explains why timing matters.</p></section>
+    <section id="terms"><h2>Terms and conditions</h2><p>Use FIRCast for learning and demonstration. The map and workload examples include simulated data and are unsuitable for navigation, flight planning or operational air traffic decisions.</p></section>
+    <section id="faqs"><h2>FAQs</h2>
+      <details open><summary>What is a sector?</summary><p>A sector is a defined part of the sky assigned to a controller or control team.</p></details>
+      <details><summary>Are the aircraft on the map live?</summary><p>The aircraft are simulated. You can change their speed, pause them or select one to inspect its route.</p></details>
+      <details><summary>What do the 2024 traffic figures show?</summary><p>The Traffic page shows annual UAE aircraft movements. Its counter uses the annual average to estimate how many movements would occur over a shorter period.</p></details>
+    </section>
+  </main><footer class="site-footer">
+    <div class="footer-body"><div><a class="footer-brand" href="index.html"><img src="assets/images/logo.png" width="39" height="32" alt="">FIRCast</a>
+      <p>An interactive guide to traffic and controller workload in UAE airspace.</p></div>
+      <nav aria-label="Footer resources"><a href="about.html">About</a><a href="terms.html">Terms and Conditions</a><a href="faqs.html">FAQs</a><a href="contact.html">Contact us</a></nav>
+    </div>
+  </footer>
+<script src="js/shared/nav.js"></script>
+<script src="js/map/radar-background.js"></script>
+
+</body></html>

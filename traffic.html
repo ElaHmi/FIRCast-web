@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic · FIRCast</title>
+  <meta name="description" content="Traffic in the FIRCast guide to UAE airspace.">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+  <!-- Fonts: Bricolage Grotesque for headlines and big numbers, Manrope for everything else -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Data sources: FIR, waypoints and ATS routes from the UAE eAIP (AIRAC AMDT 09/2026).
+       Land: Natural Earth (public domain). Sectors, altitude bands and flights are placeholders. -->
+
+  <!-- Styles: shared base first, then this page's own file -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/extensions.css">
+</head>
+
+<body><a class="skip" href="#main">Skip to content</a><nav class="nav" aria-label="Main"><ul class="fc-nav-list">
+      <li><a class="brand" href="index.html" aria-label="FIRCast home"><img class="brand-logo" src="assets/images/logo.png" width="39" height="32" alt=""><span class="brand-name">FIRCast</span></a></li>
+      <li><a class="nav-link" href="map.html">Map</a></li>
+      <li><a class="nav-link" href="traffic.html" aria-current="page">Traffic</a></li>
+      <li><a class="nav-link" href="warning.html">Early warning</a></li>
+    </ul></nav><canvas id="radar" aria-hidden="true"></canvas><main class="story-page" id="main"><h1>UAE traffic in numbers</h1><p class="page-lead">A controller sees the traffic in one sector at a time. These figures put that local view in context by showing how much traffic moved through UAE airspace in 2024.</p><section class="scale" id="next" aria-labelledby="scale-title" data-theme="corn" data-story="1 2">
+      <!-- Corn-coloured glass panel. Elements with .on-scroll fade up when they enter the screen (scale.js) -->
+      <div class="scale-panel glass glass-corn">
+      <p class="eyebrow on-scroll">UAE airspace, 2024</p>
+
+      <h2 id="scale-title" class="on-scroll" style="--delay: 80ms">
+        <span class="sr-only">Over 1,000,000</span>
+        <span class="big-number" id="moves" aria-hidden="true">1,000,000+</span>
+        <span class="big-label">air traffic movements handled by the Sheikh&nbsp;Zayed Air&nbsp;Navigation&nbsp;Centre in one year.</span>
+      </h2>
+
+      <!-- Four number tiles. --delay staggers their entrance; the numbers count up in scale.js -->
+      <div class="tiles">
+        <div class="tile on-scroll" style="--delay: 160ms">
+          <p class="tile-value">+10.3%</p>
+          <p class="tile-label">more traffic than in 2023</p>
+        </div>
+
+        <div class="tile on-scroll" style="--delay: 240ms">
+          <p class="tile-value">
+            <svg class="ring" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+              <circle class="ring-track" cx="20" cy="20" r="16" fill="none" stroke-width="4"/>
+              <circle class="ring-fill" cx="20" cy="20" r="16" fill="none" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            ≈ 32 s
+          </p>
+          <p class="tile-label">between one flight and the next, on average</p>
+          <p class="live"><span class="live-row"><i class="live-dot" aria-hidden="true"></i><span>Estimated movements since you opened this page: <b class="since-n" id="since">0</b></span></span><span class="since-next" id="since-next">Next one in 32 s</span></p>
+        </div>
+      </div>
+
+      <div class="time-estimate"><label for="minutes">Explore the average over <output id="duration">10 minutes</output></label>
+        <input type="range" id="minutes" min="1" max="60" value="10"><p id="estimated" aria-live="polite"></p></div>
+      <p class="credit"><a href="https://www.wam.ae/en/article/15csky7-uae-sets-historic-record-aviation-sector-with-over">Read the 2024 UAE traffic report</a></p>
+      <!-- Sources (not shown on the page):
+           1,000,000+ movements in 2024: GCAA via WAM, 6 Jan 2025
+             https://www.wam.ae/en/article/15csky7-uae-sets-historic-record-aviation-sector-with-over
+           +10.3% growth on 2023: GCAA data reported by Gulf News, Jan 2025
+             https://gulfnews.com/business/aviation/uae-records-over-1-million-air-movements-in-2024-gcaa-1.500011290
+           "≈ 32 s" and the live count are our own estimate: 366 days / 1,000,000 movements -->
+      </div>
+    </section></main><footer class="site-footer">
+    <div class="footer-body"><div><a class="footer-brand" href="index.html"><img src="assets/images/logo.png" width="39" height="32" alt="">FIRCast</a>
+      <p>An interactive guide to traffic and controller workload in UAE airspace.</p></div>
+      <nav aria-label="Footer resources"><a href="about.html">About</a><a href="terms.html">Terms and Conditions</a><a href="faqs.html">FAQs</a><a href="contact.html">Contact us</a></nav>
+    </div>
+  </footer>
+<script src="js/shared/nav.js"></script>
+<script src="js/map/radar-background.js"></script>
+<script src="js/home/scale.js"></script>
+<script src="js/traffic-estimate.js"></script>
+</body></html>
