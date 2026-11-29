@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FIRCast</title>
+  <meta name="description" content="FIRCast forecasts air traffic control sector workload across UAE airspace, 30 to 60 minutes ahead.">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+  <!-- Fonts: Bricolage Grotesque for headlines and big numbers, Manrope for everything else -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles: shared base first, then this page's own file -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/extensions.css">
+</head>
+
+<body>
+  <!-- Skip link: hidden until a keyboard user presses Tab, then jumps straight to the content -->
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Background story scene: one fixed canvas behind the whole page -->
+  <canvas id="radar" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       Navigation bar. aria-current="page" marks where we are, which
+       base.css turns into the navy pill. nav.js shrinks it on scroll.
+       ========================================================= -->
+  <nav class="nav" aria-label="Main"><ul class="fc-nav-list">
+      <li><a class="brand" href="index.html" aria-label="FIRCast home" aria-current="page"><img class="brand-logo" src="assets/images/logo.png" width="39" height="32" alt=""><span class="brand-name">FIRCast</span></a></li>
+      <li><a class="nav-link" href="map.html">Map</a></li>
+      <li><a class="nav-link" href="traffic.html">Traffic</a></li>
+      <li><a class="nav-link" href="warning.html">Early warning</a></li>
+    </ul></nav>
+
+  <!-- All page content. The id is the target of the skip link above -->
+  <main id="main">
+    <!-- ================= Section 1: the hero ================= -->
+    <!-- data-theme picks the nav colours for this section; data-story tells story-scene.js -->
+    <!-- which part of the background animation (scene 0 to 1) plays while it is on screen -->
+    <section class="hero" id="top" aria-labelledby="hero-title" data-theme="blue" data-story="0 1">
+      <!-- Hero card: frosted glass panel with the headline. hero-card.js tilts it toward the mouse -->
+      <div class="hero-copy" id="hero-card">
+        <!-- Decoration: radar-style corner brackets -->
+        <span class="corner tl" aria-hidden="true"></span>
+        <span class="corner tr" aria-hidden="true"></span>
+        <span class="corner bl" aria-hidden="true"></span>
+        <span class="corner br" aria-hidden="true"></span>
+
+        <!-- Decoration: a plane flying a dotted track along the top of the card.
+             The path shape is set by JavaScript to fit the card's width. -->
+        <svg class="flight" aria-hidden="true">
+          <defs>
+            <mask id="trail-mask"><path class="flight-reveal" pathLength="1"></path></mask>
+          </defs>
+          <path class="flight-track"></path>
+          <path class="flight-trail" mask="url(#trail-mask)"></path>
+        </svg>
+        <span class="flight-plane" aria-hidden="true">
+          <svg viewBox="-1 -1 2 2"><path d="M1 0 L0.8 0.09 L0.2 0.11 L-0.15 0.9 L-0.35 0.9 L-0.2 0.11 L-0.65 0.09 L-0.85 0.42 L-1 0.42 L-0.92 0 L-1 -0.42 L-0.85 -0.42 L-0.65 -0.09 L-0.2 -0.11 L-0.35 -0.9 L-0.15 -0.9 L0.2 -0.11 L0.8 -0.09 Z"/></svg>
+        </span>
+
+        <!-- Each word is wrapped in a <span> by JavaScript so it can rise in on its own -->
+        <h1 id="hero-title"><span class="line">See busy skies</span> <br><span class="hl">before they happen.</span></h1>
+        <!-- Sub-heading. The .reveal class fades it in; animation-delay staggers it after the headline -->
+        <p class="sub">Air traffic controllers each look after a sector, a defined part of the sky. When several flights reach the same sector together, one controller’s workload can rise even while the surrounding airspace stays quiet.</p>
+        <p class="sub">FIRCast explores a simple question: which sector will need help in the next 30 to 60 minutes? An early warning gives a team time to split a busy sector or share its traffic between controllers.</p>
+        <div class="home-actions"><a class="btn" href="warning.html">Explore early warning</a><a class="text-link" href="traffic.html">Explore UAE traffic</a></div>
+      </div>
+
+      <!-- Right-hand side of the hero: the live airspace card (drawn by hero-map.js) -->
+      <div class="stage reveal" style="animation-delay: 900ms">
+        <div class="map-card">
+          <!-- Card header: title, Map / Table switch, live UTC clock -->
+          <div class="map-head">
+            <p class="map-title"><i class="live-dot" aria-hidden="true"></i>Simulated traffic</p>
+            <!-- Map / Table switch. role=tab + aria-selected let screen readers announce the active view -->
+            <div class="tabs" role="tablist" aria-label="Choose a view">
+              <button type="button" role="tab" id="tab-map" aria-selected="true" aria-controls="panel-map">Map</button>
+              <button type="button" role="tab" id="tab-table" aria-selected="false" aria-controls="panel-table" tabindex="-1">Table</button>
+            </div>
+            <!-- Live clock with a UTC / Local dropdown, updated every second by a timer -->
+            <div class="clock-group">
+              <time class="utc" id="utc-clock">--:--:--</time>
+              <span class="zone">
+                <label class="sr-only" for="time-zone">Time shown in</label>
+                <select id="time-zone">
+                  <option value="utc">UTC</option>
+                  <option value="local">Local</option>
+                </select>
+              </span>
+            </div>
+          </div>
+
+          <!-- View 1: the map -->
+          <div class="map-panel" id="panel-map" role="tabpanel" aria-labelledby="tab-map">
+            <!-- The map itself: sectors, routes and moving aircraft are painted here every frame -->
+            <canvas id="airspace" role="img"
+              aria-label="Animated map of airspace sectors. Aircraft move along routes and each sector changes colour from blue to light orange to deep orange as it gets busier. Hover a sector for details."></canvas>
+            <!-- Small tooltip that follows the pointer over a sector (hidden until needed) -->
+            <div class="map-tip" id="map-tip" hidden></div>
+          </div>
+
+          <!-- View 2: the same sectors as a live table (click a column to sort) -->
+          <div class="table-panel" id="panel-table" role="tabpanel" aria-labelledby="tab-table" hidden>
+            <!-- Rows are rebuilt by hero-map.js from the same simulated traffic as the map -->
+            <table class="sector-table">
+              <caption class="sr-only">Live status of each sector. Select a column heading to sort.</caption>
+              <thead>
+                <tr>
+                  <th scope="col"><button type="button" data-sort="id">Sector</button></th>
+                  <th scope="col" aria-sort="descending"><button type="button" data-sort="count">Aircraft now</button></th>
+                  <th scope="col"><button type="button" data-sort="level">Status</button></th>
+                  <th scope="col"><button type="button" data-sort="trend">Change</button></th>
+                </tr>
+              </thead>
+              <tbody id="sector-rows"></tbody>
+            </table>
+          </div>
+
+          <!-- Card footer: colour legend and simulation speed slider -->
+          <div class="map-foot">
+            <!-- Colour key: Calm / Busy / Overloaded, using the same colours as the sectors -->
+            <div class="legend" aria-hidden="true">
+              <span><i class="swatch" style="background:var(--ok)"></i>Normal</span>
+              <span><i class="swatch" style="background:var(--busy)"></i>Busy</span>
+              <span><i class="swatch" style="background:var(--over)"></i>Overloaded</span>
+            </div>
+            <!-- Simulation speed slider (a range input) -->
+            <div class="speed">
+              <label for="sim-speed">Speed</label>
+              <!-- positions 0..5 map to Paused, 0.25x, 0.5x, 1x, 2x, 4x (see SPEEDS in the script) -->
+              <input type="range" id="sim-speed" min="0" max="5" step="1" value="3" aria-valuetext="1×">
+              <output id="sim-speed-out" for="sim-speed">1×</output>
+            </div>
+            <a class="btn btn-sm btn-map" href="map.html">
+              See the full map
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-body"><div><a class="footer-brand" href="index.html"><img src="assets/images/logo.png" width="39" height="32" alt="">FIRCast</a>
+      <p>An interactive guide to traffic and controller workload in UAE airspace.</p></div>
+      <nav aria-label="Footer resources"><a href="about.html">About</a><a href="terms.html">Terms and Conditions</a><a href="faqs.html">FAQs</a><a href="contact.html">Contact us</a></nav>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT
+       ========================================================= -->
+
+  <!-- Scripts, loaded at the end so the HTML above exists when they run.
+       Order matters: data files first, then the code that uses them. -->
+  <script src="data/airspace.js"></script>
+  <script src="data/land-home.js"></script>
+  <script src="js/map/radar-background.js"></script>
+  <script src="js/home/hero-map.js"></script>
+  <script src="js/home/hero-card.js"></script>
+  <script src="js/shared/nav.js"></script>
+</body>
+</html>
